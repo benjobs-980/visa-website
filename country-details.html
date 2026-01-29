@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visa Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo-section">
+      <div class="logo">MyVisa.atekus.com</div>
+      <span class="tagline">Your Visa Application Assistance Partner</span>
+    </div>
+    <div class="nav-links">
+      <a href="MyVisa.html">Home</a>
+      <a href="MyVisa.html#services">Services</a>
+      <a href="#">Track Application</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="country-details">
+  <h1 id="countryName"></h1>
+
+  <div id="visaContent"></div>
+</section>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const country = params.get("country");
+const visaType = params.get("type") || "study";
+
+// Determine which JSON file to fetch
+const jsonFile = `data/${visaType}-visas.json`;
+
+fetch(jsonFile)
+  .then(res => res.json())
+  .then(data => {
+    const visa = data[country];
+
+    document.getElementById("countryName").innerText = visa.countryName;
+
+    document.getElementById("visaContent").innerHTML = `
+      <h3>Visa Types</h3>
+      <p>${visa.visaTypes.join(", ")}</p>
+
+      <h3>Eligibility</h3>
+      <ul>${visa.eligibility.map(e => `<li>${e}</li>`).join("")}</ul>
+
+      <h3>Required Documents</h3>
+      <ul>${visa.documents.map(d => `<li>${d}</li>`).join("")}</ul>
+
+      <h3>Financial Requirements</h3>
+      <p>${visa.financialRequirements}</p>
+
+      <h3>Processing Time</h3>
+      <p>${visa.processingTime}</p>
+
+      <h3>Country Rules</h3>
+      <ul>${visa.rules.map(r => `<li>${r}</li>`).join("")}</ul>
+    `;
+  });
+</script>
+
+</body>
+</html>
